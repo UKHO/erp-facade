@@ -147,43 +147,43 @@ stages:
   #       DeployADDSMocks: true
   #       RunFunctionalTests: true 
 
-  - stage: vNextIATDeploy
-    # dependsOn:
-    # - DevDeploy
-    displayName: "vNextIAT deploy"
-    condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), startsWith(variables['Build.SourceBranch'], 'refs/heads/dev/')))     
-    jobs:
-    - template: Deployment/templates/continuous-deployment.yml
-      parameters:
-        AzureDevOpsEnvironment: "ERP-vNextIAT"
-        ContinueEvenIfResourcesAreGettingDestroyed: ${{ parameters.ContinueEvenIfResourcesAreGettingDestroyed }}
-        AzureSubscription: "ERP-Facade-vNext-IAT-A.011.08"
-        ShortName: "vNextIAT"
-        AppPool: $(DeploymentPoolPE)
-        Container: ${{variables.Container}}
-        DeployADDSMocks: true
-        RunAddsTests: vNextIAT
+  # - stage: vNextIATDeploy
+  #   # dependsOn:
+  #   # - DevDeploy
+  #   displayName: "vNextIAT deploy"
+  #   condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), startsWith(variables['Build.SourceBranch'], 'refs/heads/dev/')))     
+  #   jobs:
+  #   - template: Deployment/templates/continuous-deployment.yml
+  #     parameters:
+  #       AzureDevOpsEnvironment: "ERP-vNextIAT"
+  #       ContinueEvenIfResourcesAreGettingDestroyed: ${{ parameters.ContinueEvenIfResourcesAreGettingDestroyed }}
+  #       AzureSubscription: "ERP-Facade-vNext-IAT-A.011.08"
+  #       ShortName: "vNextIAT"
+  #       AppPool: $(DeploymentPoolPE)
+  #       Container: ${{variables.Container}}
+  #       DeployADDSMocks: true
+  #       RunAddsTests: vNextIAT
 
-  - stage: vNextE2EDeploy
-    # dependsOn:
-    # - vNextIATDeploy
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
-    displayName: "vNextE2E Deploy" 
-    jobs:
-    - template: Deployment/templates/continuous-deployment.yml
-      parameters:
-        AzureDevOpsEnvironment: "ERP-E2E"
-        ContinueEvenIfResourcesAreGettingDestroyed: ${{ parameters.ContinueEvenIfResourcesAreGettingDestroyed }}
-        AzureSubscription: "ERP-Facade-vNext-E2E-A.011.08"
-        ShortName: "vnexte2e"
-        AppPool: $(DeploymentPoolPE)
-        Container: ${{variables.Container}}          
+  # - stage: vNextE2EDeploy
+  #   # dependsOn:
+  #   # - vNextIATDeploy
+  #   condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
+  #   displayName: "vNextE2E Deploy" 
+  #   jobs:
+  #   - template: Deployment/templates/continuous-deployment.yml
+  #     parameters:
+  #       AzureDevOpsEnvironment: "ERP-E2E"
+  #       ContinueEvenIfResourcesAreGettingDestroyed: ${{ parameters.ContinueEvenIfResourcesAreGettingDestroyed }}
+  #       AzureSubscription: "ERP-Facade-vNext-E2E-A.011.08"
+  #       ShortName: "vnexte2e"
+  #       AppPool: $(DeploymentPoolPE)
+  #       Container: ${{variables.Container}}          
  
   - stage: IATDeploy
     # dependsOn:
     # - DevDeploy   
     displayName: "IAT deploy"
-    condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/'), startsWith(variables['Build.SourceBranch'], 'refs/heads/feature/')))
+    # condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/'), startsWith(variables['Build.SourceBranch'], 'refs/heads/feature/')))
     jobs:
     - template: Deployment/templates/continuous-deployment.yml
       parameters:
@@ -196,33 +196,33 @@ stages:
         DeployADDSMocks: true
         RunAddsTests: IAT
   
-  - stage: PreProdDeploy
-    dependsOn:
-    - IATDeploy
-    condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')))
-    displayName: "PreProd Deploy"   
-    jobs:
-    - template: Deployment/templates/continuous-deployment.yml
-      parameters:
-        AzureDevOpsEnvironment: "ERP-preprod"
-        ContinueEvenIfResourcesAreGettingDestroyed: ${{ parameters.ContinueEvenIfResourcesAreGettingDestroyed }}
-        AzureSubscription: "ERP-Facade-PRE-A.011.08"
-        ShortName: "prp"
-        AppPool: $(DeploymentPoolPE)
-        Container: ${{variables.Container}}
+  # - stage: PreProdDeploy
+  #   dependsOn:
+  #   - IATDeploy
+  #   condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')))
+  #   displayName: "PreProd Deploy"   
+  #   jobs:
+  #   - template: Deployment/templates/continuous-deployment.yml
+  #     parameters:
+  #       AzureDevOpsEnvironment: "ERP-preprod"
+  #       ContinueEvenIfResourcesAreGettingDestroyed: ${{ parameters.ContinueEvenIfResourcesAreGettingDestroyed }}
+  #       AzureSubscription: "ERP-Facade-PRE-A.011.08"
+  #       ShortName: "prp"
+  #       AppPool: $(DeploymentPoolPE)
+  #       Container: ${{variables.Container}}
     
-  - stage: LiveDeploy
-    dependsOn:
-    - PreProdDeploy
-    condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')))
-    displayName: "Live Deploy"   
-    jobs:
-    - template: Deployment/templates/continuous-deployment.yml
-      parameters:
-        AzureDevOpsEnvironment: "ERP-Live"
-        ContinueEvenIfResourcesAreGettingDestroyed: ${{ parameters.ContinueEvenIfResourcesAreGettingDestroyed }}
-        AzureSubscription: "ERP-Facade-Live-A.011.05.12"
-        ShortName: "Live"
-        AppPool: $(DeploymentPoolPD)
-        Container: ${{variables.Container}} 
-        RetainPipeline: true 
+  # - stage: LiveDeploy
+  #   dependsOn:
+  #   - PreProdDeploy
+  #   condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')))
+  #   displayName: "Live Deploy"   
+  #   jobs:
+  #   - template: Deployment/templates/continuous-deployment.yml
+  #     parameters:
+  #       AzureDevOpsEnvironment: "ERP-Live"
+  #       ContinueEvenIfResourcesAreGettingDestroyed: ${{ parameters.ContinueEvenIfResourcesAreGettingDestroyed }}
+  #       AzureSubscription: "ERP-Facade-Live-A.011.05.12"
+  #       ShortName: "Live"
+  #       AppPool: $(DeploymentPoolPD)
+  #       Container: ${{variables.Container}} 
+  #       RetainPipeline: true 
