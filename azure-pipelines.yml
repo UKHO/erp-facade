@@ -130,22 +130,22 @@ stages:
     jobs:
       - template: Deployment/templates/build-test-publish.yml
 
-  - stage: DevDeploy
-    dependsOn:
-    - VulnerabilityChecks
-    - BuildTestPublish
-    displayName: "Dev deploy"  
-    jobs:
-    - template: Deployment/templates/continuous-deployment.yml
-      parameters:
-        AzureDevOpsEnvironment: "ERP-Dev"
-        ContinueEvenIfResourcesAreGettingDestroyed: ${{ parameters.ContinueEvenIfResourcesAreGettingDestroyed }}
-        AzureSubscription: "ERP-Facade-Dev-A.011.05.12"
-        ShortName: "Dev"
-        AppPool: $(DeploymentPoolPE)
-        Container: ${{variables.Container}}
-        DeployADDSMocks: true
-        RunFunctionalTests: true 
+  # - stage: DevDeploy
+  #   dependsOn:
+  #   - VulnerabilityChecks
+  #   - BuildTestPublish
+  #   displayName: "Dev deploy"  
+  #   jobs:
+  #   - template: Deployment/templates/continuous-deployment.yml
+  #     parameters:
+  #       AzureDevOpsEnvironment: "ERP-Dev"
+  #       ContinueEvenIfResourcesAreGettingDestroyed: ${{ parameters.ContinueEvenIfResourcesAreGettingDestroyed }}
+  #       AzureSubscription: "ERP-Facade-Dev-A.011.05.12"
+  #       ShortName: "Dev"
+  #       AppPool: $(DeploymentPoolPE)
+  #       Container: ${{variables.Container}}
+  #       DeployADDSMocks: true
+  #       RunFunctionalTests: true 
 
   - stage: vNextIATDeploy
     # dependsOn:
@@ -183,7 +183,7 @@ stages:
     # dependsOn:
     # - DevDeploy   
     displayName: "IAT deploy"
-    condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')))   
+    condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/'), startsWith(variables['Build.SourceBranch'], 'refs/heads/feature/')))
     jobs:
     - template: Deployment/templates/continuous-deployment.yml
       parameters:
