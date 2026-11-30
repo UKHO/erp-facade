@@ -29,6 +29,7 @@ parameters:
     default: false
   - name: deployedService
     type: string
+    default: 'ERP'
 
 # Run ADDS tests by specifying the environment to run the tests in. Leave as the default value if you don't want to run them.
   - name: RunAddsTests
@@ -206,7 +207,7 @@ jobs:
       parameters:
         serviceConnection: 'Addse2eauto Test - A.011.13'
         environment: ${{ parameters.RunAddsTests }}
-        deployedService: 'ERP'
+        deployedService: ${{ parameters.deployedService }}
         dependsOn:
         - ${{ parameters.ShortName }}DeployApp
 
