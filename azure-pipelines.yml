@@ -62,7 +62,7 @@ resources:
     type: github
     endpoint: ukho
     name: ukho/devops-trigger-adds-autotest-pipeline
-    ref: refs/heads/main
+    ref: refs/heads/feature/320340-update-autotest-pipeline-for-s57/s100-tests
 
 stages:
   - stage: VulnerabilityChecks
@@ -180,8 +180,8 @@ stages:
         Container: ${{variables.Container}}          
  
   - stage: IATDeploy
-    dependsOn:
-    - DevDeploy   
+    # dependsOn:
+    # - DevDeploy   
     displayName: "IAT deploy"
     condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')))   
     jobs:
