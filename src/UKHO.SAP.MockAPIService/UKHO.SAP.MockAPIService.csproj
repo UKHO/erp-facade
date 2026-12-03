@@ -18,7 +18,8 @@
     <None Remove="Data\**" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="WireMock.Net" Version="2.11.0" />
+    <PackageReference Include="Scriban.Signed" Version="7.6.0" />
+    <PackageReference Include="WireMock.Net" Version="2.30.0" />
   </ItemGroup>
 
   <ItemGroup>
