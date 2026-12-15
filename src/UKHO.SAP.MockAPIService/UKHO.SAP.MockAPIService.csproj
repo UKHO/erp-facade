@@ -18,6 +18,7 @@
     <None Remove="Data\**" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageReference Include="WireMock.Net" Version="2.36.0" />
   </ItemGroup>
 
