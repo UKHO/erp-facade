@@ -177,7 +177,8 @@ stages:
         AzureSubscription: "ERP-Facade-vNext-E2E-A.011.08"
         ShortName: "vnexte2e"
         AppPool: $(DeploymentPoolPE)
-        Container: ${{variables.Container}}          
+        Container: ${{variables.Container}}
+        DeployADDSMocks: true
  
   - stage: IATDeploy
     dependsOn:
